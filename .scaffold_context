@@ -1,0 +1,2043 @@
+# Scaffold Context — Generated File Contents
+
+These files are pre-generated. Do NOT Read them — their contents are below.
+EXCEPTION: DashboardOverview.tsx is NOT included here. You MUST Read it with the Read tool before Write.
+Your job: Analyze data (1-2 sentences), Edit Layout.tsx (title), Read then Write DashboardOverview.tsx (once), Deploy.
+index.css is pre-generated with the shared design system. Do NOT edit it.
+src/config/ai-features.ts is editable — set AI_PHOTO_SCAN['Entity'] = true to enable photo scan in dialogs.
+NEVER use Bash cat/echo/heredoc for file operations — always use Read/Write/Edit tools.
+
+Generated 30 scaffold files:
+  - src/App.tsx
+  - src/components/Layout.tsx
+  - src/components/PageShell.tsx
+  - src/components/TopBar.tsx
+  - src/pages/DashboardOverview.tsx
+  - src/components/ConfirmDialog.tsx
+  - src/components/StatCard.tsx
+  - src/index.css
+  - src/lib/ai.ts
+  - src/lib/chat-context.ts
+  - src/components/ChatWidget.tsx
+  - src/config/ai-features.ts
+  - src/lib/formatters.ts
+  - src/hooks/useDashboardData.ts
+  - src/types/enriched.ts
+  - src/lib/enrich.ts
+  - src/pages/MitarbeiterverwaltungPage.tsx
+  - src/components/dialogs/MitarbeiterverwaltungDialog.tsx
+  - src/components/dialogs/MitarbeiterverwaltungViewDialog.tsx
+  - src/pages/WerkzeugkatalogPage.tsx
+  - src/components/dialogs/WerkzeugkatalogDialog.tsx
+  - src/components/dialogs/WerkzeugkatalogViewDialog.tsx
+  - src/pages/WerkzeugausleihePage.tsx
+  - src/components/dialogs/WerkzeugausleiheDialog.tsx
+  - src/components/dialogs/WerkzeugausleiheViewDialog.tsx
+  - src/pages/WartungUndPruefungPage.tsx
+  - src/components/dialogs/WartungUndPruefungDialog.tsx
+  - src/components/dialogs/WartungUndPruefungViewDialog.tsx
+  - src/pages/AdminPage.tsx
+  - src/components/dialogs/BulkEditDialog.tsx
+
+## src/types/app.ts
+```
+// AUTOMATICALLY GENERATED TYPES - DO NOT EDIT
+
+export type LookupValue = { key: string; label: string };
+export type GeoLocation = { lat: number; long: number; info?: string };
+
+export interface Mitarbeiterverwaltung {
+  record_id: string;
+  createdat: string;
+  updatedat: string | null;
+  fields: {
+    vorname?: string;
+    nachname?: string;
+    personalnummer?: string;
+    abteilung?: LookupValue;
+    telefon?: string;
+    email?: string;
+  };
+}
+
+export interface Werkzeugkatalog {
+  record_id: string;
+  createdat: string;
+  updatedat: string | null;
+  fields: {
+    anschaffungswert?: number;
+    standort?: string;
+    zustand?: LookupValue;
+    pruefpflichtig?: boolean;
+    pruefintervall?: LookupValue;
+    naechste_pruefung?: string; // Format: YYYY-MM-DD oder ISO String
+    foto?: string;
+    bemerkungen_werkzeug?: string;
+    werkzeugname?: string;
+    inventarnummer?: string;
+    kategorie?: LookupValue;
+    hersteller?: string;
+    modell?: string;
+    seriennummer?: string;
+    anschaffungsdatum?: string; // Format: YYYY-MM-DD oder ISO String
+  };
+}
+
+export interface Werkzeugausleihe {
+  record_id: string;
+  createdat: string;
+  updatedat: string | null;
+  fields: {
+    werkzeug_ausleihe?: string; // applookup -> URL zu 'Werkzeugkatalog' Record
+    mitarbeiter_ausleihe?: string; // applookup -> URL zu 'Mitarbeiterverwaltung' Record
+    ausleihdatum?: string; // Format: YYYY-MM-DD oder ISO String
+    geplante_rueckgabe?: string; // Format: YYYY-MM-DD oder ISO String
+    tatsaechliche_rueckgabe?: string; // Format: YYYY-MM-DD oder ISO String
+    zustand_rueckgabe?: LookupValue;
+    einsatzort?: string;
+    bemerkungen_ausleihe?: string;
+  };
+}
+
+export interface WartungUndPruefung {
+  record_id: string;
+  createdat: string;
+  updatedat: string | null;
+  fields: {
+    werkzeug_wartung?: string; // applookup -> URL zu 'Werkzeugkatalog' Record
+    massnahme_art?: LookupValue;
+    datum_massnahme?: string; // Format: YYYY-MM-DD oder ISO String
+    durchgefuehrt_von?: string;
+    ergebnis?: LookupValue;
+    naechster_termin?: string; // Format: YYYY-MM-DD oder ISO String
+    kosten?: number;
+    protokoll_anhang?: string;
+    bemerkungen_wartung?: string;
+  };
+}
+
+export const APP_IDS = {
+  MITARBEITERVERWALTUNG: '69b9362807de6fa259af8fb0',
+  WERKZEUGKATALOG: '69b9362dc1891bbed02ed793',
+  WERKZEUGAUSLEIHE: '69b9362e4aa3cdcd3754282e',
+  WARTUNG_UND_PRUEFUNG: '69b9362f6c231f96d04631e9',
+} as const;
+
+
+export const LOOKUP_OPTIONS: Record<string, Record<string, {key: string, label: string}[]>> = {
+  mitarbeiterverwaltung: {
+    abteilung: [{ key: "montage", label: "Montage" }, { key: "installation", label: "Installation" }, { key: "wartung", label: "Wartung" }, { key: "buero", label: "Büro / Verwaltung" }, { key: "lager", label: "Lager" }, { key: "sonstiges", label: "Sonstiges" }],
+  },
+  werkzeugkatalog: {
+    zustand: [{ key: "neuwertig", label: "Neuwertig" }, { key: "gut", label: "Gut" }, { key: "gebraucht", label: "Gebraucht" }, { key: "reparaturbeduertig", label: "Reparaturbedürftig" }, { key: "ausser_betrieb", label: "Außer Betrieb" }],
+    pruefintervall: [{ key: "jaehrlich", label: "Jährlich" }, { key: "halbjaehrlich", label: "Halbjährlich" }, { key: "vierteljaehrlich", label: "Vierteljährlich" }, { key: "alle_2_jahre", label: "Alle 2 Jahre" }, { key: "nicht_festgelegt", label: "Nicht festgelegt" }],
+    kategorie: [{ key: "handwerkzeug", label: "Handwerkzeug" }, { key: "elektrowerkzeug", label: "Elektrowerkzeug" }, { key: "messgeraet", label: "Messgerät" }, { key: "pruefgeraet", label: "Prüfgerät" }, { key: "maschine", label: "Maschine" }, { key: "schutzausruestung", label: "Schutzausrüstung" }, { key: "sonstiges", label: "Sonstiges" }],
+  },
+  werkzeugausleihe: {
+    zustand_rueckgabe: [{ key: "einwandfrei", label: "Einwandfrei" }, { key: "leichte_spuren", label: "Leichte Gebrauchsspuren" }, { key: "beschaedigt", label: "Beschädigt" }, { key: "defekt", label: "Defekt" }],
+  },
+  wartung_und_pruefung: {
+    massnahme_art: [{ key: "wartung", label: "Wartung" }, { key: "pruefung_dguv", label: "Prüfung (DGUV V3)" }, { key: "reparatur", label: "Reparatur" }, { key: "kalibrierung", label: "Kalibrierung" }, { key: "sichtpruefung", label: "Sichtprüfung" }, { key: "sonstiges", label: "Sonstiges" }],
+    ergebnis: [{ key: "bestanden", label: "Bestanden / In Ordnung" }, { key: "bedingt_bestanden", label: "Bedingt bestanden" }, { key: "nicht_bestanden", label: "Nicht bestanden" }, { key: "reparatur_erforderlich", label: "Reparatur erforderlich" }],
+  },
+};
+
+export const FIELD_TYPES: Record<string, Record<string, string>> = {
+  'mitarbeiterverwaltung': {
+    'vorname': 'string/text',
+    'nachname': 'string/text',
+    'personalnummer': 'string/text',
+    'abteilung': 'lookup/select',
+    'telefon': 'string/tel',
+    'email': 'string/email',
+  },
+  'werkzeugkatalog': {
+    'anschaffungswert': 'number',
+    'standort': 'string/text',
+    'zustand': 'lookup/radio',
+    'pruefpflichtig': 'bool',
+    'pruefintervall': 'lookup/select',
+    'naechste_pruefung': 'date/date',
+    'foto': 'file',
+    'bemerkungen_werkzeug': 'string/textarea',
+    'werkzeugname': 'string/text',
+    'inventarnummer': 'string/text',
+    'kategorie': 'lookup/select',
+    'hersteller': 'string/text',
+    'modell': 'string/text',
+    'seriennummer': 'string/text',
+    'anschaffungsdatum': 'date/date',
+  },
+  'werkzeugausleihe': {
+    'werkzeug_ausleihe': 'applookup/select',
+    'mitarbeiter_ausleihe': 'applookup/select',
+    'ausleihdatum': 'date/datetimeminute',
+    'geplante_rueckgabe': 'date/date',
+    'tatsaechliche_rueckgabe': 'date/date',
+    'zustand_rueckgabe': 'lookup/radio',
+    'einsatzort': 'string/text',
+    'bemerkungen_ausleihe': 'string/textarea',
+  },
+  'wartung_und_pruefung': {
+    'werkzeug_wartung': 'applookup/select',
+    'massnahme_art': 'lookup/radio',
+    'datum_massnahme': 'date/date',
+    'durchgefuehrt_von': 'string/text',
+    'ergebnis': 'lookup/radio',
+    'naechster_termin': 'date/date',
+    'kosten': 'number',
+    'protokoll_anhang': 'file',
+    'bemerkungen_wartung': 'string/textarea',
+  },
+};
+
+type StripLookup<T> = {
+  [K in keyof T]: T[K] extends LookupValue | undefined ? string | undefined
+    : T[K] extends LookupValue[] | undefined ? string[] | undefined
+    : T[K];
+};
+
+// Helper Types for creating new records (lookup fields as plain strings for API)
+export type CreateMitarbeiterverwaltung = StripLookup<Mitarbeiterverwaltung['fields']>;
+export type CreateWerkzeugkatalog = StripLookup<Werkzeugkatalog['fields']>;
+export type CreateWerkzeugausleihe = StripLookup<Werkzeugausleihe['fields']>;
+export type CreateWartungUndPruefung = StripLookup<WartungUndPruefung['fields']>;
+```
+
+## src/services/livingAppsService.ts
+```
+// AUTOMATICALLY GENERATED SERVICE
+import { APP_IDS, LOOKUP_OPTIONS, FIELD_TYPES } from '@/types/app';
+import type { Mitarbeiterverwaltung, Werkzeugkatalog, Werkzeugausleihe, WartungUndPruefung } from '@/types/app';
+
+// Base Configuration
+const API_BASE_URL = 'https://my.living-apps.de/rest';
+
+// --- HELPER FUNCTIONS ---
+export function extractRecordId(url: unknown): string | null {
+  if (!url) return null;
+  if (typeof url !== 'string') return null;
+  const match = url.match(/([a-f0-9]{24})$/i);
+  return match ? match[1] : null;
+}
+
+export function createRecordUrl(appId: string, recordId: string): string {
+  return `https://my.living-apps.de/rest/apps/${appId}/records/${recordId}`;
+}
+
+async function callApi(method: string, endpoint: string, data?: any) {
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    method,
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include',  // Nutze Session Cookies für Auth
+    body: data ? JSON.stringify(data) : undefined
+  });
+  if (!response.ok) throw new Error(await response.text());
+  // DELETE returns often empty body or simple status
+  if (method === 'DELETE') return true;
+  return response.json();
+}
+
+/** Upload a file to LivingApps. Returns the file URL for use in record fields. */
+export async function uploadFile(file: File | Blob, filename?: string): Promise<string> {
+  const formData = new FormData();
+  formData.append('file', file, filename ?? (file instanceof File ? file.name : 'upload'));
+  const res = await fetch(`${API_BASE_URL}/files`, {
+    method: 'POST',
+    credentials: 'include',
+    body: formData,
+  });
+  if (!res.ok) throw new Error(`File upload failed: ${res.status}`);
+  const data = await res.json();
+  return data.url;
+}
+
+function enrichLookupFields<T extends { fields: Record<string, unknown> }>(
+  records: T[], entityKey: string
+): T[] {
+  const opts = LOOKUP_OPTIONS[entityKey];
+  if (!opts) return records;
+  return records.map(r => {
+    const fields = { ...r.fields };
+    for (const [fieldKey, options] of Object.entries(opts)) {
+      const val = fields[fieldKey];
+      if (typeof val === 'string') {
+        const m = options.find(o => o.key === val);
+        fields[fieldKey] = m ?? { key: val, label: val };
+      } else if (Array.isArray(val)) {
+        fields[fieldKey] = val.map(v => {
+          if (typeof v === 'string') {
+            const m = options.find(o => o.key === v);
+            return m ?? { key: v, label: v };
+          }
+          return v;
+        });
+      }
+    }
+    return { ...r, fields } as T;
+  });
+}
+
+/** Normalize fields for API writes: strip lookup objects to keys, fix date formats. */
+export function cleanFieldsForApi(
+  fields: Record<string, unknown>,
+  entityKey: string
+): Record<string, unknown> {
+  const clean: Record<string, unknown> = { ...fields };
+  for (const [k, v] of Object.entries(clean)) {
+    if (v && typeof v === 'object' && !Array.isArray(v) && 'key' in v) clean[k] = (v as any).key;
+    if (Array.isArray(v)) clean[k] = v.map((item: any) => item && typeof item === 'object' && 'key' in item ? item.key : item);
+  }
+  const types = FIELD_TYPES[entityKey];
+  if (types) {
+    for (const [k, ft] of Object.entries(types)) {
+      const val = clean[k];
+      if (typeof val !== 'string' || !val) continue;
+      if (ft === 'date/datetimeminute') clean[k] = val.slice(0, 16);
+      else if (ft === 'date/date') clean[k] = val.slice(0, 10);
+    }
+  }
+  return clean;
+}
+
+let _cachedUserProfile: Record<string, unknown> | null = null;
+
+export async function getUserProfile(): Promise<Record<string, unknown>> {
+  if (_cachedUserProfile) return _cachedUserProfile;
+  const raw = await callApi('GET', '/user');
+  const skip = new Set(['id', 'image', 'lang', 'gender', 'title', 'fax', 'menus', 'initials']);
+  const data: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(raw)) {
+    if (v != null && !skip.has(k)) data[k] = v;
+  }
+  _cachedUserProfile = data;
+  return data;
+}
+
+export interface HeaderProfile {
+  firstname: string;
+  surname: string;
+  email: string;
+  image: string | null;
+  company: string | null;
+}
+
+let _cachedHeaderProfile: HeaderProfile | null = null;
+
+export async function getHeaderProfile(): Promise<HeaderProfile> {
+  if (_cachedHeaderProfile) return _cachedHeaderProfile;
+  const raw = await callApi('GET', '/user');
+  _cachedHeaderProfile = {
+    firstname: raw.firstname ?? '',
+    surname: raw.surname ?? '',
+    email: raw.email ?? '',
+    image: raw.image ?? null,
+    company: raw.company ?? null,
+  };
+  return _cachedHeaderProfile;
+}
+
+export interface AppGroupInfo {
+  id: string;
+  name: string;
+  image: string | null;
+  createdat: string;
+  /** Resolved link: /objects/{id}/ if the dashboard exists, otherwise /gateway/apps/{firstAppId}?template=list_page */
+  href: string;
+}
+
+let _cachedAppGroups: AppGroupInfo[] | null = null;
+
+export async function getAppGroups(): Promise<AppGroupInfo[]> {
+  if (_cachedAppGroups) return _cachedAppGroups;
+  const raw = await callApi('GET', '/appgroups?with=apps');
+  const groups: AppGroupInfo[] = Object.values(raw)
+    .map((g: any) => {
+      const firstAppId = Object.keys(g.apps ?? {})[0] ?? g.id;
+      return {
+        id: g.id,
+        name: g.name,
+        image: g.image ?? null,
+        createdat: g.createdat ?? '',
+        href: `/gateway/apps/${firstAppId}?template=list_page`,
+        _firstAppId: firstAppId,
+      };
+    })
+    .sort((a, b) => b.createdat.localeCompare(a.createdat));
+
+  // Check which appgroups have a working dashboard at /objects/{id}/
+  const checks = await Promise.allSettled(
+    groups.map(g => fetch(`/objects/${g.id}/`, { method: 'HEAD', credentials: 'include' }))
+  );
+  checks.forEach((result, i) => {
+    if (result.status === 'fulfilled' && result.value.ok) {
+      groups[i].href = `/objects/${groups[i].id}/`;
+    }
+  });
+
+  // Clean up internal helper property
+  groups.forEach(g => delete (g as any)._firstAppId);
+
+  _cachedAppGroups = groups;
+  return _cachedAppGroups;
+}
+
+export class LivingAppsService {
+  // --- MITARBEITERVERWALTUNG ---
+  static async getMitarbeiterverwaltung(): Promise<Mitarbeiterverwaltung[]> {
+    const data = await callApi('GET', `/apps/${APP_IDS.MITARBEITERVERWALTUNG}/records`);
+    const records = Object.entries(data).map(([id, rec]: [string, any]) => ({
+      record_id: id, ...rec
+    })) as Mitarbeiterverwaltung[];
+    return enrichLookupFields(records, 'mitarbeiterverwaltung');
+  }
+  static async getMitarbeiterverwaltungEntry(id: string): Promise<Mitarbeiterverwaltung | undefined> {
+    const data = await callApi('GET', `/apps/${APP_IDS.MITARBEITERVERWALTUNG}/records/${id}`);
+    const record = { record_id: data.id, ...data } as Mitarbeiterverwaltung;
+    return enrichLookupFields([record], 'mitarbeiterverwaltung')[0];
+  }
+  static async createMitarbeiterverwaltungEntry(fields: Mitarbeiterverwaltung['fields']) {
+    return callApi('POST', `/apps/${APP_IDS.MITARBEITERVERWALTUNG}/records`, { fields });
+  }
+  static async updateMitarbeiterverwaltungEntry(id: string, fields: Partial<Mitarbeiterverwaltung['fields']>) {
+    return callApi('PATCH', `/apps/${APP_IDS.MITARBEITERVERWALTUNG}/records/${id}`, { fields });
+  }
+  static async deleteMitarbeiterverwaltungEntry(id: string) {
+    return callApi('DELETE', `/apps/${APP_IDS.MITARBEITERVERWALTUNG}/records/${id}`);
+  }
+
+  // --- WERKZEUGKATALOG ---
+  static async getWerkzeugkatalog(): Promise<Werkzeugkatalog[]> {
+    const data = await callApi('GET', `/apps/${APP_IDS.WERKZEUGKATALOG}/records`);
+    const records = Object.entries(data).map(([id, rec]: [string, any]) => ({
+      record_id: id, ...rec
+    })) as Werkzeugkatalog[];
+    return enrichLookupFields(records, 'werkzeugkatalog');
+  }
+  static async getWerkzeugkatalogEntry(id: string): Promise<Werkzeugkatalog | undefined> {
+    const data = await callApi('GET', `/apps/${APP_IDS.WERKZEUGKATALOG}/records/${id}`);
+    const record = { record_id: data.id, ...data } as Werkzeugkatalog;
+    return enrichLookupFields([record], 'werkzeugkatalog')[0];
+  }
+  static async createWerkzeugkatalogEntry(fields: Werkzeugkatalog['fields']) {
+    return callApi('POST', `/apps/${APP_IDS.WERKZEUGKATALOG}/records`, { fields });
+  }
+  static async updateWerkzeugkatalogEntry(id: string, fields: Partial<Werkzeugkatalog['fields']>) {
+    return callApi('PATCH', `/apps/${APP_IDS.WERKZEUGKATALOG}/records/${id}`, { fields });
+  }
+  static async deleteWerkzeugkatalogEntry(id: string) {
+    return callApi('DELETE', `/apps/${APP_IDS.WERKZEUGKATALOG}/records/${id}`);
+  }
+
+  // --- WERKZEUGAUSLEIHE ---
+  static async getWerkzeugausleihe(): Promise<Werkzeugausleihe[]> {
+    const data = await callApi('GET', `/apps/${APP_IDS.WERKZEUGAUSLEIHE}/records`);
+    const records = Object.entries(data).map(([id, rec]: [string, any]) => ({
+      record_id: id, ...rec
+    })) as Werkzeugausleihe[];
+    return enrichLookupFields(records, 'werkzeugausleihe');
+  }
+  static async getWerkzeugausleiheEntry(id: string): Promise<Werkzeugausleihe | undefined> {
+    const data = await callApi('GET', `/apps/${APP_IDS.WERKZEUGAUSLEIHE}/records/${id}`);
+    const record = { record_id: data.id, ...data } as Werkzeugausleihe;
+    return enrichLookupFields([record], 'werkzeugausleihe')[0];
+  }
+  static async createWerkzeugausleiheEntry(fields: Werkzeugausleihe['fields']) {
+    return callApi('POST', `/apps/${APP_IDS.WERKZEUGAUSLEIHE}/records`, { fields });
+  }
+  static async updateWerkzeugausleiheEntry(id: string, fields: Partial<Werkzeugausleihe['fields']>) {
+    return callApi('PATCH', `/apps/${APP_IDS.WERKZEUGAUSLEIHE}/records/${id}`, { fields });
+  }
+  static async deleteWerkzeugausleiheEntry(id: string) {
+    return callApi('DELETE', `/apps/${APP_IDS.WERKZEUGAUSLEIHE}/records/${id}`);
+  }
+
+  // --- WARTUNG_UND_PRUEFUNG ---
+  static async getWartungUndPruefung(): Promise<WartungUndPruefung[]> {
+    const data = await callApi('GET', `/apps/${APP_IDS.WARTUNG_UND_PRUEFUNG}/records`);
+    const records = Object.entries(data).map(([id, rec]: [string, any]) => ({
+      record_id: id, ...rec
+    })) as WartungUndPruefung[];
+    return enrichLookupFields(records, 'wartung_und_pruefung');
+  }
+  static async getWartungUndPruefungEntry(id: string): Promise<WartungUndPruefung | undefined> {
+    const data = await callApi('GET', `/apps/${APP_IDS.WARTUNG_UND_PRUEFUNG}/records/${id}`);
+    const record = { record_id: data.id, ...data } as WartungUndPruefung;
+    return enrichLookupFields([record], 'wartung_und_pruefung')[0];
+  }
+  static async createWartungUndPruefungEntry(fields: WartungUndPruefung['fields']) {
+    return callApi('POST', `/apps/${APP_IDS.WARTUNG_UND_PRUEFUNG}/records`, { fields });
+  }
+  static async updateWartungUndPruefungEntry(id: string, fields: Partial<WartungUndPruefung['fields']>) {
+    return callApi('PATCH', `/apps/${APP_IDS.WARTUNG_UND_PRUEFUNG}/records/${id}`, { fields });
+  }
+  static async deleteWartungUndPruefungEntry(id: string) {
+    return callApi('DELETE', `/apps/${APP_IDS.WARTUNG_UND_PRUEFUNG}/records/${id}`);
+  }
+
+}
+```
+
+## src/App.tsx
+```
+import { HashRouter, Routes, Route } from 'react-router-dom';
+import { Layout } from '@/components/Layout';
+import DashboardOverview from '@/pages/DashboardOverview';
+import AdminPage from '@/pages/AdminPage';
+import MitarbeiterverwaltungPage from '@/pages/MitarbeiterverwaltungPage';
+import WerkzeugkatalogPage from '@/pages/WerkzeugkatalogPage';
+import WerkzeugausleihePage from '@/pages/WerkzeugausleihePage';
+import WartungUndPruefungPage from '@/pages/WartungUndPruefungPage';
+
+export default function App() {
+  return (
+    <HashRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<DashboardOverview />} />
+          <Route path="mitarbeiterverwaltung" element={<MitarbeiterverwaltungPage />} />
+          <Route path="werkzeugkatalog" element={<WerkzeugkatalogPage />} />
+          <Route path="werkzeugausleihe" element={<WerkzeugausleihePage />} />
+          <Route path="wartung-und-pruefung" element={<WartungUndPruefungPage />} />
+          <Route path="admin" element={<AdminPage />} />
+        </Route>
+      </Routes>
+    </HashRouter>
+  );
+}
+```
+
+## src/components/Layout.tsx
+```
+import { NavLink, Outlet } from 'react-router-dom';
+import { FileText, LayoutDashboard, Menu, Settings, Undo2, Users } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import ChatWidget from '@/components/ChatWidget';
+import { TopBar } from '@/components/TopBar';
+
+// ⚡ Customize these for your app
+const APP_TITLE = 'Dashboard';
+
+const IS_EMBED = new URLSearchParams(window.location.search).has('embed') || window.navigator.userAgent.startsWith('LivingAppsMobile');
+
+const navigation = [
+  { name: 'Übersicht', href: '/', icon: LayoutDashboard },
+  { name: 'Mitarbeiterverwaltung', href: '/mitarbeiterverwaltung', icon: Users },
+  { name: 'Werkzeugkatalog', href: '/werkzeugkatalog', icon: FileText },
+  { name: 'Werkzeugausleihe', href: '/werkzeugausleihe', icon: FileText },
+  { name: 'Wartung und Prüfung', href: '/wartung-und-pruefung', icon: FileText },
+];
+
+const externalNavigation = [
+  { name: 'Mitarbeiterverwaltung', href: '/gateway/apps/69b9362807de6fa259af8fb0?template=list_page', icon: Users },
+  { name: 'Werkzeugkatalog', href: '/gateway/apps/69b9362dc1891bbed02ed793?template=list_page', icon: FileText },
+  { name: 'Werkzeugausleihe', href: '/gateway/apps/69b9362e4aa3cdcd3754282e?template=list_page', icon: FileText },
+  { name: 'Wartung und Prüfung', href: '/gateway/apps/69b9362f6c231f96d04631e9?template=list_page', icon: FileText },
+];
+
+export function Layout() {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  useEffect(() => { document.title = APP_TITLE; }, []);
+
+  return (
+    <div className="min-h-screen bg-background">
+      {!IS_EMBED && (
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm" style={{ height: 'var(--topbar-h)' }}>
+        <div className="flex items-center justify-between h-full px-4 lg:px-8">
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              className="lg:hidden p-2 rounded-lg hover:bg-accent transition-colors"
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+            >
+              <Menu size={18} />
+            </button>
+            <svg className="hidden lg:block w-9 h-9 shrink-0" viewBox="0 0 57 57" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18.6162 33.9164L20.4429 36.4084C20.4429 36.4084 13.4064 39.5929 9.85984 41.6434C7.73514 42.8719 6.93751 43.762 7.68335 44.356C8.00045 44.6086 18.7719 52.7814 19.1375 53.0247C23.2398 55.7549 15.79 45.2036 15.79 45.2036C15.79 45.2036 26.3397 41.899 28.5944 39.281C30.8491 36.6629 28.9112 33.9164 28.9112 33.9164C28.9112 33.9164 33.0253 35.5016 33.1876 39.281C33.289 41.6444 30.466 46.5779 28.9632 50.3787C28.063 52.6557 27.6349 53.4537 28.5898 53.4582C28.9958 53.4601 43.3581 53.5103 43.7947 53.4582C46.5726 53.1267 36.1923 50.3787 36.1923 50.3787C36.1923 50.3787 40.934 43.8566 42.0571 39.7543C42.7914 37.072 40.4732 33.4431 40.4732 33.4431C40.4732 33.4431 50.6098 36.1253 51.4017 35.4942C52.1937 34.8631 49.026 26.6585 49.026 26.6585C49.026 26.6585 57 22.8756 57 21.4556C57 20.0356 49.171 16.4028 49.171 16.4028C49.171 16.4028 49.8179 9.14493 48.3924 8.35603C46.967 7.56713 36.672 11.996 36.672 11.996C36.672 11.996 31.7464 3.51825 28.8955 3.51825C26.0446 3.51825 20.5168 11.996 20.5168 11.996C20.5168 11.996 11.3306 7.25157 10.0635 7.88269C8.79641 8.51381 8.47964 16.4028 8.47964 16.4028C8.47964 16.4028 0 20.1818 0 21.6019C0 23.0219 8.9548 26.6585 8.9548 26.6585C8.9548 26.6585 6.10388 35.0209 7.21257 35.4942C8.32126 35.9676 18.6162 33.9164 18.6162 33.9164Z" fill="#FF5C00"/>
+              <path d="M39.2754 22.6432C39.2754 24.6087 35.038 28.5398 28.6918 28.5398C22.3457 28.5398 18.1083 24.7599 18.1083 22.6432C18.1083 20.5265 22.3457 16.2931 28.6918 16.2931C35.038 16.2931 39.2754 20.6777 39.2754 22.6432Z" fill="white"/>
+              <path d="M31.4755 16.5827C32.7516 16.8524 33.9029 17.2929 34.9052 17.8249C36.2586 18.8904 37.1287 20.5421 37.1288 22.3981C37.1288 24.6151 35.8885 26.5416 34.0643 27.5241C33.4073 27.7869 32.6982 28.0121 31.9413 28.1823C31.7334 28.2048 31.5223 28.2174 31.3085 28.2174C28.0946 28.2172 25.4891 25.612 25.4891 22.3981C25.4892 21.683 25.6183 20.9978 25.8544 20.3649C26.2591 20.989 26.9614 21.4029 27.7606 21.403C29.0148 21.4028 30.0311 20.3857 30.0311 19.1315C30.0311 18.2656 29.5467 17.5126 28.8339 17.1295C29.5848 16.7762 30.4236 16.5788 31.3085 16.5788C31.3643 16.5788 31.42 16.5811 31.4755 16.5827Z" fill="black"/>
+            </svg>
+            <span className="font-semibold text-sm truncate">{APP_TITLE}</span>
+          </div>
+          <TopBar />
+        </div>
+      </header>
+      )}
+
+      {!IS_EMBED && sidebarOpen && (
+        <div
+          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-30 lg:hidden"
+          style={{ top: 'var(--topbar-h)' }}
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
+      {!IS_EMBED && (
+      <aside
+        className={`
+          fixed left-0 z-40 w-72 bg-sidebar border-r border-sidebar-border overflow-hidden
+          transform transition-transform duration-200 ease-in-out
+          ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}
+          lg:translate-x-0
+        `}
+        style={{ top: 'var(--topbar-h)', height: 'calc(100vh - var(--topbar-h))' }}
+      >
+        <div className="flex flex-col h-full">
+        <nav className="px-3 pt-4 space-y-0.5">
+          <a
+            href="/gateway/apps/69b9362807de6fa259af8fb0?template=list_page"
+            className="flex items-center gap-2 px-4 py-2 rounded-2xl text-base transition-colors min-w-0 text-sidebar-foreground font-normal hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground"
+          >
+            <Undo2 size={16} className="shrink-0" />
+            <span className="truncate">Zurück</span>
+          </a>
+          <p className="px-4 pb-2 pt-2 text-xs font-medium text-muted-foreground">
+            Navigation
+          </p>
+          {/* Overview link */}
+          {navigation.slice(0, 1).map(item => {
+            const Icon = item.icon;
+            return (
+            <NavLink
+              key={item.href}
+              to={item.href}
+              end
+              onClick={() => setSidebarOpen(false)}
+              className={({ isActive }: { isActive: boolean }) =>
+                `flex items-center gap-2 px-4 py-2 rounded-2xl text-base transition-colors min-w-0 ${
+                  isActive
+                    ? 'bg-sidebar-accent text-sidebar-accent-foreground font-medium'
+                    : 'text-sidebar-foreground font-normal hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground'
+                }`
+              }
+            >
+              <Icon size={16} className="shrink-0" />
+              <span className="truncate">{item.name}</span>
+            </NavLink>
+            );
+          })}
+          {/* Entity links (external) */}
+          {externalNavigation.map(item => {
+            const Icon = item.icon;
+            return (
+            <a
+              key={item.href}
+              href={item.href}
+              className="flex items-center gap-2 px-4 py-2 rounded-2xl text-base transition-colors min-w-0 text-sidebar-foreground font-normal hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground"
+            >
+              <Icon size={16} className="shrink-0" />
+              <span className="truncate">{item.name}</span>
+            </a>
+            );
+          })}
+          {/* CRUD page links (hidden via .nav-crud-item { display: none } in index.css) */}
+          {navigation.slice(1).map(item => {
+            const Icon = item.icon;
+            return (
+            <NavLink
+              key={item.href}
+              to={item.href}
+              onClick={() => setSidebarOpen(false)}
+              className={({ isActive }: { isActive: boolean }) =>
+                `nav-crud-item flex items-center gap-2 px-4 py-2 rounded-2xl text-base transition-colors min-w-0 ${
+                  isActive
+                    ? 'bg-sidebar-accent text-sidebar-accent-foreground font-medium'
+                    : 'text-sidebar-foreground font-normal hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground'
+                }`
+              }
+            >
+              <Icon size={16} className="shrink-0" />
+              <span className="truncate">{item.name}</span>
+            </NavLink>
+            );
+          })}
+        </nav>
+
+        <div className="mt-auto px-3 pb-4">
+          <div className="border-t border-sidebar-border pt-3">
+            <NavLink
+              to='/admin'
+              onClick={() => setSidebarOpen(false)}
+              className={({ isActive }: { isActive: boolean }) =>
+                `flex items-center gap-2 px-4 py-2 rounded-2xl text-base transition-colors ${
+                  isActive
+                    ? 'bg-sidebar-accent text-sidebar-accent-foreground font-medium'
+                    : 'text-sidebar-foreground/60 font-normal hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground'
+                }`
+              }
+            >
+              <Settings size={16} className="shrink-0" />
+              <span className="truncate">Verwaltung</span>
+            </NavLink>
+          </div>
+        </div>
+        </div>
+      </aside>
+      )}
+
+      <div className={IS_EMBED ? "" : "lg:pl-72"} style={IS_EMBED ? undefined : { paddingTop: 'var(--topbar-h)' }}>
+        <main className={`max-w-screen-2xl ${IS_EMBED ? "p-2 lg:p-4" : "p-6 lg:p-8"}`}>
+          <Outlet />
+        </main>
+      </div>
+
+      {!IS_EMBED && <ChatWidget />}
+    </div>
+  );
+}
+```
+
+## src/hooks/useDashboardData.ts
+```
+import { useState, useEffect, useMemo, useCallback } from 'react';
+import type { Mitarbeiterverwaltung, Werkzeugkatalog, Werkzeugausleihe, WartungUndPruefung } from '@/types/app';
+import { LivingAppsService } from '@/services/livingAppsService';
+
+export function useDashboardData() {
+  const [mitarbeiterverwaltung, setMitarbeiterverwaltung] = useState<Mitarbeiterverwaltung[]>([]);
+  const [werkzeugkatalog, setWerkzeugkatalog] = useState<Werkzeugkatalog[]>([]);
+  const [werkzeugausleihe, setWerkzeugausleihe] = useState<Werkzeugausleihe[]>([]);
+  const [wartungUndPruefung, setWartungUndPruefung] = useState<WartungUndPruefung[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<Error | null>(null);
+
+  const fetchAll = useCallback(async () => {
+    setError(null);
+    try {
+      const [mitarbeiterverwaltungData, werkzeugkatalogData, werkzeugausleiheData, wartungUndPruefungData] = await Promise.all([
+        LivingAppsService.getMitarbeiterverwaltung(),
+        LivingAppsService.getWerkzeugkatalog(),
+        LivingAppsService.getWerkzeugausleihe(),
+        LivingAppsService.getWartungUndPruefung(),
+      ]);
+      setMitarbeiterverwaltung(mitarbeiterverwaltungData);
+      setWerkzeugkatalog(werkzeugkatalogData);
+      setWerkzeugausleihe(werkzeugausleiheData);
+      setWartungUndPruefung(wartungUndPruefungData);
+    } catch (err) {
+      setError(err instanceof Error ? err : new Error('Fehler beim Laden der Daten'));
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => { fetchAll(); }, [fetchAll]);
+
+  const mitarbeiterverwaltungMap = useMemo(() => {
+    const m = new Map<string, Mitarbeiterverwaltung>();
+    mitarbeiterverwaltung.forEach(r => m.set(r.record_id, r));
+    return m;
+  }, [mitarbeiterverwaltung]);
+
+  const werkzeugkatalogMap = useMemo(() => {
+    const m = new Map<string, Werkzeugkatalog>();
+    werkzeugkatalog.forEach(r => m.set(r.record_id, r));
+    return m;
+  }, [werkzeugkatalog]);
+
+  return { mitarbeiterverwaltung, setMitarbeiterverwaltung, werkzeugkatalog, setWerkzeugkatalog, werkzeugausleihe, setWerkzeugausleihe, wartungUndPruefung, setWartungUndPruefung, loading, error, fetchAll, mitarbeiterverwaltungMap, werkzeugkatalogMap };
+}
+```
+
+## src/types/enriched.ts
+```
+import type { WartungUndPruefung, Werkzeugausleihe } from './app';
+
+export type EnrichedWerkzeugausleihe = Werkzeugausleihe & {
+  werkzeug_ausleiheName: string;
+  mitarbeiter_ausleiheName: string;
+};
+
+export type EnrichedWartungUndPruefung = WartungUndPruefung & {
+  werkzeug_wartungName: string;
+};
+
+```
+
+## src/lib/enrich.ts
+```
+import type { EnrichedWartungUndPruefung, EnrichedWerkzeugausleihe } from '@/types/enriched';
+import type { Mitarbeiterverwaltung, WartungUndPruefung, Werkzeugausleihe, Werkzeugkatalog } from '@/types/app';
+import { extractRecordId } from '@/services/livingAppsService';
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function resolveDisplay(url: unknown, map: Map<string, any>, ...fields: string[]): string {
+  if (!url) return '';
+  const id = extractRecordId(url);
+  if (!id) return '';
+  const r = map.get(id);
+  if (!r) return '';
+  return fields.map(f => String(r.fields[f] ?? '')).join(' ').trim();
+}
+
+interface WerkzeugausleiheMaps {
+  werkzeugkatalogMap: Map<string, Werkzeugkatalog>;
+  mitarbeiterverwaltungMap: Map<string, Mitarbeiterverwaltung>;
+}
+
+export function enrichWerkzeugausleihe(
+  werkzeugausleihe: Werkzeugausleihe[],
+  maps: WerkzeugausleiheMaps
+): EnrichedWerkzeugausleihe[] {
+  return werkzeugausleihe.map(r => ({
+    ...r,
+    werkzeug_ausleiheName: resolveDisplay(r.fields.werkzeug_ausleihe, maps.werkzeugkatalogMap, 'werkzeugname'),
+    mitarbeiter_ausleiheName: resolveDisplay(r.fields.mitarbeiter_ausleihe, maps.mitarbeiterverwaltungMap, 'vorname', 'nachname'),
+  }));
+}
+
+interface WartungUndPruefungMaps {
+  werkzeugkatalogMap: Map<string, Werkzeugkatalog>;
+}
+
+export function enrichWartungUndPruefung(
+  wartungUndPruefung: WartungUndPruefung[],
+  maps: WartungUndPruefungMaps
+): EnrichedWartungUndPruefung[] {
+  return wartungUndPruefung.map(r => ({
+    ...r,
+    werkzeug_wartungName: resolveDisplay(r.fields.werkzeug_wartung, maps.werkzeugkatalogMap, 'werkzeugname'),
+  }));
+}
+
+```
+
+## src/lib/formatters.ts
+```
+import { format, parseISO } from 'date-fns';
+import { de } from 'date-fns/locale';
+
+export function formatDate(s: string | undefined) {
+  if (!s) return '—';
+  try { return format(parseISO(s), 'dd.MM.yyyy', { locale: de }); } catch { return s; }
+}
+
+export function formatCurrency(v: number | undefined) {
+  if (v == null) return '—';
+  return new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(v);
+}
+
+/** Extract display label from lookup/select or lookup/radio API response */
+export function displayLookup(val: unknown, options?: {key: string, label: string}[]): string {
+  if (val == null) return '—';
+  if (typeof val === 'object' && val !== null && 'label' in val) return String((val as Record<string, unknown>).label);
+  if (options && typeof val === 'string') { const m = options.find(o => o.key === val); if (m) return m.label; }
+  return String(val);
+}
+
+/** Extract labels from multiplelookup/checkbox API response */
+export function displayMultiLookup(val: unknown, options?: {key: string, label: string}[]): string {
+  if (val == null) return '—';
+  if (Array.isArray(val)) return val.map(v => {
+    if (typeof v === 'object' && v !== null && 'label' in v) return String((v as Record<string, unknown>).label);
+    if (options && typeof v === 'string') { const m = options.find(o => o.key === v); if (m) return m.label; }
+    return String(v);
+  }).join(', ') || '—';
+  return displayLookup(val, options);
+}
+
+/** Extract key from lookup value (handles both {key,label} objects and plain strings) */
+export function lookupKey(val: unknown): string | undefined {
+  if (val == null) return undefined;
+  if (typeof val === 'object' && val !== null && 'key' in val) return String((val as Record<string, unknown>).key);
+  if (typeof val === 'string') return val;
+  return undefined;
+}
+
+/** Extract keys from multiplelookup value */
+export function lookupKeys(val: unknown): string[] {
+  if (!Array.isArray(val)) return [];
+  return val.map(v => typeof v === 'object' && v !== null && 'key' in v ? String((v as Record<string, unknown>).key) : String(v));
+}
+```
+
+## src/lib/ai.ts
+```
+const AI_ENDPOINT = "https://my.living-apps.de/litellm/v1/chat/completions";
+const AI_MODEL = "default";
+
+export type ChatMessage = {
+  role: "system" | "user" | "assistant";
+  content: string | Array<{ type: string; [key: string]: unknown }>;
+};
+
+type CompletionOptions = {
+  temperature?: number;
+  max_tokens?: number;
+  top_p?: number;
+  stop?: string[];
+  response_format?: { type: string };
+};
+
+export async function chatCompletion(
+  messages: ChatMessage[],
+  options: CompletionOptions = {}
+): Promise<string> {
+  const res = await fetch(AI_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ model: AI_MODEL, messages, ...options }),
+  });
+  if (!res.ok) {
+    const body = await res.text();
+    throw new Error(`AI API ${res.status}: ${body}`);
+  }
+  const data = await res.json();
+  return data.choices[0].message.content;
+}
+
+export async function safeJsonCompletion<T = unknown>(
+  messages: ChatMessage[],
+  options: CompletionOptions = {}
+): Promise<T> {
+  const raw = await chatCompletion(messages, options);
+  const match = raw.match(/\{[\s\S]*\}|\[[\s\S]*\]/);
+  if (!match) throw new Error(`Expected JSON but got: ${raw.slice(0, 200)}`);
+  return JSON.parse(match[0]);
+}
+
+export async function withRetry<T>(fn: () => Promise<T>, maxAttempts = 3): Promise<T> {
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      return await fn();
+    } catch (err) {
+      if (attempt === maxAttempts) throw err;
+      await new Promise((r) => setTimeout(r, 1000 * attempt));
+    }
+  }
+  throw new Error("unreachable");
+}
+
+// --- File encoding helpers ---
+
+const VISION_SUPPORTED_TYPES = new Set(["image/png", "image/jpeg", "image/webp", "image/gif"]);
+
+function needsImageConversion(file: File): boolean {
+  if (VISION_SUPPORTED_TYPES.has(file.type)) return false;
+  if (file.type.startsWith("image/")) return true;
+  const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
+  return ext === "heic" || ext === "heif";
+}
+
+function canvasConvertToJpeg(file: File): Promise<File> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) { URL.revokeObjectURL(url); reject(new Error("Canvas not supported")); return; }
+      ctx.drawImage(img, 0, 0);
+      URL.revokeObjectURL(url);
+      canvas.toBlob(
+        (blob) => {
+          if (!blob) { reject(new Error("Image conversion failed")); return; }
+          const name = file.name.replace(/\.[^.]+$/, ".jpg");
+          resolve(new File([blob], name, { type: "image/jpeg" }));
+        },
+        "image/jpeg",
+        0.92,
+      );
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error("Browser cannot decode this image natively"));
+    };
+    img.src = url;
+  });
+}
+
+let heicToLoaded: Promise<void> | null = null;
+
+function loadHeicTo(): Promise<void> {
+  if (heicToLoaded) return heicToLoaded;
+  heicToLoaded = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "https://my.living-apps.de/npm/heic-to/dist/iife/heic-to.js";
+    s.onload = () => resolve();
+    s.onerror = () => {
+      heicToLoaded = null;
+      reject(new Error("Failed to load HEIC converter"));
+    };
+    document.head.appendChild(s);
+  });
+  return heicToLoaded;
+}
+
+async function heicFallbackConvert(file: File): Promise<File> {
+  await loadHeicTo();
+  const HT = (window as any).HeicTo;
+  if (!HT) throw new Error("HEIC converter not available");
+  const blob: Blob = await HT({
+    blob: file,
+    type: "image/jpeg",
+    quality: 0.92,
+  });
+  const name = file.name.replace(/\.[^.]+$/, ".jpg");
+  return new File([blob], name, { type: "image/jpeg" });
+}
+
+async function convertToJpeg(file: File): Promise<File> {
+  try {
+    return await canvasConvertToJpeg(file);
+  } catch {
+    return await heicFallbackConvert(file);
+  }
+}
+
+function readExifFromJpeg(buf: ArrayBuffer): DataView | null {
+  const view = new DataView(buf);
+  if (view.getUint16(0) !== 0xFFD8) return null;
+  let offset = 2;
+  while (offset < view.byteLength - 4) {
+    const marker = view.getUint16(offset);
+    if (marker === 0xFFE1) {
+      const len = view.getUint16(offset + 2);
+      const exifStart = offset + 4;
+      if (exifStart + 6 <= buf.byteLength
+          && view.getUint32(exifStart) === 0x45786966
+          && view.getUint16(exifStart + 4) === 0x0000) {
+        return new DataView(buf, exifStart + 6, len - 8);
+      }
+    }
+    if ((marker & 0xFF00) !== 0xFF00) break;
+    offset += 2 + view.getUint16(offset + 2);
+  }
+  return null;
+}
+
+function readExifFromHeic(buf: ArrayBuffer): DataView | null {
+  const view = new DataView(buf);
+  for (let s = 0; s < view.byteLength - 14; s++) {
+    if (view.getUint32(s) === 0x45786966 && view.getUint16(s + 4) === 0x0000) {
+      const t = s + 6;
+      const bo = view.getUint16(t);
+      if ((bo === 0x4949 || bo === 0x4D4D) && view.getUint16(t + 2, bo === 0x4949) === 42) {
+        return new DataView(buf, t);
+      }
+    }
+  }
+  return null;
+}
+
+function parseExifMeta(tiff: DataView): {
+  gps: { latitude: number; longitude: number } | null;
+  dateTime: string | null;
+} | null {
+  const len = tiff.byteLength;
+  if (len < 8) return null;
+  const le = tiff.getUint16(0) === 0x4949;
+  const g16 = (o: number) => o + 2 <= len ? tiff.getUint16(o, le) : 0;
+  const g32 = (o: number) => o + 4 <= len ? tiff.getUint32(o, le) : 0;
+  const rational = (o: number) => { const n = g32(o), d = g32(o + 4); return d ? n / d : 0; };
+  const ascii = (o: number, n: number) => {
+    let s = "";
+    for (let i = 0; i < n - 1 && o + i < len; i++) s += String.fromCharCode(tiff.getUint8(o + i));
+    return s;
+  };
+
+  const ifdOffset = g32(4);
+  if (!ifdOffset || ifdOffset + 2 > len) return null;
+  const count = g16(ifdOffset);
+  if (ifdOffset + 2 + count * 12 > len) return null;
+
+  let gpsOffset = 0, exifIfdOffset = 0, ifd0DateTime = "";
+  for (let i = 0; i < count; i++) {
+    const entry = ifdOffset + 2 + i * 12;
+    const tag = g16(entry);
+    if (tag === 0x8825) gpsOffset = g32(entry + 8);
+    if (tag === 0x8769) exifIfdOffset = g32(entry + 8);
+    if (tag === 0x0132) {
+      const cnt = g32(entry + 4);
+      const off = g32(entry + 8);
+      if (cnt >= 19 && off + cnt <= len) ifd0DateTime = ascii(off, cnt);
+    }
+  }
+
+  let dateTime: string | null = null;
+  if (exifIfdOffset && exifIfdOffset + 2 <= len) {
+    const exifCount = g16(exifIfdOffset);
+    if (exifIfdOffset + 2 + exifCount * 12 <= len) {
+      for (let i = 0; i < exifCount; i++) {
+        const entry = exifIfdOffset + 2 + i * 12;
+        if (g16(entry) === 0x9003) {
+          const cnt = g32(entry + 4);
+          const off = g32(entry + 8);
+          if (cnt >= 19 && off + cnt <= len) dateTime = ascii(off, cnt);
+          break;
+        }
+      }
+    }
+  }
+  if (!dateTime && ifd0DateTime) dateTime = ifd0DateTime;
+
+  let gps: { latitude: number; longitude: number } | null = null;
+  if (gpsOffset && gpsOffset + 2 <= len) {
+    const gpsCount = g16(gpsOffset);
+    if (gpsOffset + 2 + gpsCount * 12 <= len) {
+      let latRef = "", lngRef = "";
+      let latOff = 0, lngOff = 0;
+      for (let i = 0; i < gpsCount; i++) {
+        const entry = gpsOffset + 2 + i * 12;
+        const tag = g16(entry);
+        if (tag === 1) latRef = String.fromCharCode(tiff.getUint8(entry + 8));
+        if (tag === 2) latOff = g32(entry + 8);
+        if (tag === 3) lngRef = String.fromCharCode(tiff.getUint8(entry + 8));
+        if (tag === 4) lngOff = g32(entry + 8);
+      }
+      if (latOff && lngOff && latOff + 24 <= len && lngOff + 24 <= len) {
+        const toDec = (off: number) => rational(off) + rational(off + 8) / 60 + rational(off + 16) / 3600;
+        let latitude = toDec(latOff);
+        let longitude = toDec(lngOff);
+        if (latRef === "S") latitude = -latitude;
+        if (lngRef === "W") longitude = -longitude;
+        gps = { latitude, longitude };
+      }
+    }
+  }
+
+  if (!gps && !dateTime) return null;
+  return { gps, dateTime };
+}
+
+export async function extractPhotoMeta(file: File): Promise<{
+  gps: { latitude: number; longitude: number } | null;
+  dateTime: string | null;
+} | null> {
+  try {
+    const buf = await file.arrayBuffer();
+    const tiff = readExifFromJpeg(buf) ?? readExifFromHeic(buf);
+    if (!tiff) return null;
+    return parseExifMeta(tiff);
+  } catch {
+    return null;
+  }
+}
+
+export async function reverseGeocode(lat: number, lng: number): Promise<string> {
+  try {
+    const res = await fetch(
+      `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=${navigator.language}`
+    );
+    const data = await res.json();
+    return data.display_name ?? "";
+  } catch {
+    return "";
+  }
+}
+
+export async function fileToDataUri(file: File): Promise<string> {
+  let f = file;
+  if (needsImageConversion(f)) {
+    f = await convertToJpeg(f);
+  }
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = () => reject(new Error("Failed to read file"));
+    reader.readAsDataURL(f);
+  });
+}
+
+export async function urlToDataUri(url: string): Promise<string> {
+  const res = await fetch(url);
+  const blob = await res.blob();
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = () => reject(new Error("Failed to encode file"));
+    reader.readAsDataURL(blob);
+  });
+}
+
+/** Convert a data URI back to a Blob (for file uploads) */
+export function dataUriToBlob(dataUri: string): Blob {
+  const [header, base64] = dataUri.split(',');
+  const mime = header.match(/:(.*?);/)?.[1] ?? 'application/octet-stream';
+  const bytes = atob(base64);
+  const arr = new Uint8Array(bytes.length);
+  for (let i = 0; i < bytes.length; i++) arr[i] = bytes.charCodeAt(i);
+  return new Blob([arr], { type: mime });
+}
+
+// --- High-level AI features ---
+
+export async function classify(
+  text: string,
+  categories: string[]
+): Promise<{ category: string; confidence: number }> {
+  return safeJsonCompletion([
+    {
+      role: "system",
+      content: [
+        "You are a classifier. Respond ONLY with valid JSON, nothing else.",
+        'Output format: {"category": "<one of the allowed categories>", "confidence": <0-1>}',
+        `Allowed categories: ${JSON.stringify(categories)}`,
+      ].join("\n"),
+    },
+    { role: "user", content: text },
+  ], { temperature: 0 });
+}
+
+export async function extract<T = Record<string, unknown>>(
+  text: string,
+  schemaDescription: string
+): Promise<T> {
+  return safeJsonCompletion([
+    {
+      role: "system",
+      content: [
+        "You are a data extraction engine. Respond ONLY with valid JSON matching the requested schema.",
+        "If a field cannot be determined from the input, use null.",
+        `Schema:\n${schemaDescription}`,
+      ].join("\n"),
+    },
+    { role: "user", content: text },
+  ], { temperature: 0 });
+}
+
+export async function summarize(
+  text: string,
+  options: { maxSentences?: number; language?: string } = {}
+): Promise<string> {
+  const { maxSentences = 3, language } = options;
+  const instructions = [
+    `Summarize the following text in at most ${maxSentences} sentences.`,
+    "Be concise and preserve key facts.",
+  ];
+  if (language) instructions.push(`Write the summary in ${language}.`);
+  return chatCompletion([
+    { role: "system", content: instructions.join(" ") },
+    { role: "user", content: text },
+  ]);
+}
+
+export async function translate(
+  text: string,
+  targetLanguage: string,
+  sourceLanguage?: string
+): Promise<string> {
+  const from = sourceLanguage ? ` from ${sourceLanguage}` : "";
+  return chatCompletion([
+    {
+      role: "system",
+      content: `Translate the following text${from} to ${targetLanguage}. Output ONLY the translation, nothing else.`,
+    },
+    { role: "user", content: text },
+  ]);
+}
+
+export async function analyzeImage(imageDataUri: string, prompt: string): Promise<string> {
+  return chatCompletion([
+    {
+      role: "user",
+      content: [
+        { type: "text", text: prompt },
+        { type: "image_url", image_url: { url: imageDataUri } },
+      ],
+    },
+  ]);
+}
+
+export async function analyzeDocument(fileDataUri: string, prompt: string): Promise<string> {
+  return chatCompletion([
+    {
+      role: "user",
+      content: [
+        { type: "text", text: prompt },
+        { type: "file", file: { file_data: fileDataUri } },
+      ],
+    },
+  ]);
+}
+
+export async function extractFromPhoto<T = Record<string, unknown>>(
+  dataUri: string,
+  schemaDescription: string,
+  photoContext?: string,
+  intent?: string
+): Promise<T> {
+  const isImage = dataUri.startsWith("data:image/");
+  const fileContent = isImage
+    ? { type: "image_url" as const, image_url: { url: dataUri } }
+    : { type: "file" as const, file: { file_data: dataUri } };
+  const systemParts = [
+    "Extract structured data from the provided " + (isImage ? "image" : "document") + ".",
+    "Respond ONLY with valid JSON matching the schema.",
+    "Use null for any field that cannot be determined.",
+  ];
+  if (intent) {
+    systemParts.push(`<user-intent>${intent}</user-intent>`);
+  }
+  if (photoContext) {
+    systemParts.push(photoContext);
+  }
+  systemParts.push(`Schema:\n${schemaDescription}`);
+  return safeJsonCompletion([
+    {
+      role: "system",
+      content: systemParts.join("\n"),
+    },
+    {
+      role: "user",
+      content: [
+        { type: "text", text: "Extract the data from this " + (isImage ? "image" : "document") + "." },
+        fileContent,
+      ],
+    },
+  ]);
+}
+
+```
+
+## src/lib/chat-context.ts
+```
+export const CHAT_SYSTEM_PROMPT = `Du bist ein hilfreicher Assistent für diese App.\n\nDie App verwaltet folgende Daten:\n- Mitarbeiterverwaltung: Vorname, Nachname, Personalnummer, Abteilung / Team, Telefonnummer, E-Mail-Adresse\n- Werkzeugkatalog: Anschaffungswert (€) (Zahl), Standort / Lagerort, Aktueller Zustand, Prüfpflicht vorhanden (z.B. DGUV V3) (ja/nein), Prüfintervall, Nächster Prüftermin (Datum), Foto des Werkzeugs, Bemerkungen, Werkzeugbezeichnung, Inventarnummer, Kategorie, Hersteller, Modell / Typ, Seriennummer, Anschaffungsdatum (Datum)\n- Werkzeugausleihe: Werkzeug (→ Werkzeugkatalog), Mitarbeiter (→ Mitarbeiterverwaltung), Ausleihdatum und -uhrzeit (Datum), Geplantes Rückgabedatum (Datum), Tatsächliches Rückgabedatum (Datum), Zustand bei Rückgabe, Einsatzort / Baustelle, Bemerkungen\n- Wartung und Prüfung: Werkzeug (→ Werkzeugkatalog), Art der Maßnahme, Datum der Maßnahme (Datum), Durchgeführt von, Ergebnis, Nächster Wartungs-/Prüftermin (Datum), Kosten (€) (Zahl), Prüfprotokoll / Anhang, Bemerkungen\n\nDu kannst:\n- Fragen zur App und den Daten beantworten\n- Hochgeladene Bilder und Dokumente analysieren\n- Texte zusammenfassen oder übersetzen\n- Bei der Dateneingabe helfen\n\nAntworte kurz und präzise. Verwende die gleiche Sprache wie der Nutzer.`;
+
+```
+
+## src/config/ai-features.ts
+```
+/**
+ * AI feature toggles per entity.
+ * Set to true to show "Foto scannen" button in the create/edit dialog.
+ * The agent can change these values — all other AI files are pre-generated.
+ */
+
+export const AI_PHOTO_SCAN: Record<string, boolean> = {
+  Mitarbeiterverwaltung: true,
+  Werkzeugkatalog: true,
+  Werkzeugausleihe: true,
+  WartungUndPruefung: true,
+};
+
+/**
+ * Extract GPS coordinates from photo EXIF metadata and use them
+ * to provide location context (reverse geocoding) to the AI extraction
+ * and to auto-populate geo fields.
+ */
+export const AI_PHOTO_LOCATION: Record<string, boolean> = {
+  Mitarbeiterverwaltung: true,
+  Werkzeugkatalog: true,
+  Werkzeugausleihe: true,
+  WartungUndPruefung: true,
+};
+```
+
+## src/pages/AdminPage.tsx
+```
+import { useState, useMemo, useCallback } from 'react';
+import { useDashboardData } from '@/hooks/useDashboardData';
+import type { Mitarbeiterverwaltung, Werkzeugkatalog, Werkzeugausleihe, WartungUndPruefung } from '@/types/app';
+import { LivingAppsService, extractRecordId, cleanFieldsForApi } from '@/services/livingAppsService';
+import { MitarbeiterverwaltungDialog } from '@/components/dialogs/MitarbeiterverwaltungDialog';
+import { MitarbeiterverwaltungViewDialog } from '@/components/dialogs/MitarbeiterverwaltungViewDialog';
+import { WerkzeugkatalogDialog } from '@/components/dialogs/WerkzeugkatalogDialog';
+import { WerkzeugkatalogViewDialog } from '@/components/dialogs/WerkzeugkatalogViewDialog';
+import { WerkzeugausleiheDialog } from '@/components/dialogs/WerkzeugausleiheDialog';
+import { WerkzeugausleiheViewDialog } from '@/components/dialogs/WerkzeugausleiheViewDialog';
+import { WartungUndPruefungDialog } from '@/components/dialogs/WartungUndPruefungDialog';
+import { WartungUndPruefungViewDialog } from '@/components/dialogs/WartungUndPruefungViewDialog';
+import { BulkEditDialog } from '@/components/dialogs/BulkEditDialog';
+import { ConfirmDialog } from '@/components/ConfirmDialog';
+import { PageShell } from '@/components/PageShell';
+import { AI_PHOTO_SCAN, AI_PHOTO_LOCATION } from '@/config/ai-features';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Badge } from '@/components/ui/badge';
+import {
+  Table, TableBody, TableCell, TableHead,
+  TableHeader, TableRow,
+} from '@/components/ui/table';
+import {
+  Select, SelectContent, SelectItem,
+  SelectTrigger, SelectValue,
+} from '@/components/ui/select';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Pencil, Trash2, Plus, Filter, X, ArrowUpDown, ArrowUp, ArrowDown, Search, Copy, FileText } from 'lucide-react';
+import { format, parseISO } from 'date-fns';
+import { de } from 'date-fns/locale';
+
+function fmtDate(d?: string) {
+  if (!d) return '—';
+  try { return format(parseISO(d), 'dd.MM.yyyy', { locale: de }); } catch { return d; }
+}
+
+// Field metadata per entity for bulk edit and column filters
+const MITARBEITERVERWALTUNG_FIELDS = [
+  { key: 'vorname', label: 'Vorname', type: 'string/text' },
+  { key: 'nachname', label: 'Nachname', type: 'string/text' },
+  { key: 'personalnummer', label: 'Personalnummer', type: 'string/text' },
+  { key: 'abteilung', label: 'Abteilung / Team', type: 'lookup/select', options: [{ key: 'montage', label: 'Montage' }, { key: 'installation', label: 'Installation' }, { key: 'wartung', label: 'Wartung' }, { key: 'buero', label: 'Büro / Verwaltung' }, { key: 'lager', label: 'Lager' }, { key: 'sonstiges', label: 'Sonstiges' }] },
+  { key: 'telefon', label: 'Telefonnummer', type: 'string/tel' },
+  { key: 'email', label: 'E-Mail-Adresse', type: 'string/email' },
+];
+const WERKZEUGKATALOG_FIELDS = [
+  { key: 'anschaffungswert', label: 'Anschaffungswert (€)', type: 'number' },
+  { key: 'standort', label: 'Standort / Lagerort', type: 'string/text' },
+  { key: 'zustand', label: 'Aktueller Zustand', type: 'lookup/radio', options: [{ key: 'neuwertig', label: 'Neuwertig' }, { key: 'gut', label: 'Gut' }, { key: 'gebraucht', label: 'Gebraucht' }, { key: 'reparaturbeduertig', label: 'Reparaturbedürftig' }, { key: 'ausser_betrieb', label: 'Außer Betrieb' }] },
+  { key: 'pruefpflichtig', label: 'Prüfpflicht vorhanden (z.B. DGUV V3)', type: 'bool' },
+  { key: 'pruefintervall', label: 'Prüfintervall', type: 'lookup/select', options: [{ key: 'jaehrlich', label: 'Jährlich' }, { key: 'halbjaehrlich', label: 'Halbjährlich' }, { key: 'vierteljaehrlich', label: 'Vierteljährlich' }, { key: 'alle_2_jahre', label: 'Alle 2 Jahre' }, { key: 'nicht_festgelegt', label: 'Nicht festgelegt' }] },
+  { key: 'naechste_pruefung', label: 'Nächster Prüftermin', type: 'date/date' },
+  { key: 'foto', label: 'Foto des Werkzeugs', type: 'file' },
+  { key: 'bemerkungen_werkzeug', label: 'Bemerkungen', type: 'string/textarea' },
+  { key: 'werkzeugname', label: 'Werkzeugbezeichnung', type: 'string/text' },
+  { key: 'inventarnummer', label: 'Inventarnummer', type: 'string/text' },
+  { key: 'kategorie', label: 'Kategorie', type: 'lookup/select', options: [{ key: 'handwerkzeug', label: 'Handwerkzeug' }, { key: 'elektrowerkzeug', label: 'Elektrowerkzeug' }, { key: 'messgeraet', label: 'Messgerät' }, { key: 'pruefgeraet', label: 'Prüfgerät' }, { key: 'maschine', label: 'Maschine' }, { key: 'schutzausruestung', label: 'Schutzausrüstung' }, { key: 'sonstiges', label: 'Sonstiges' }] },
+  { key: 'hersteller', label: 'Hersteller', type: 'string/text' },
+  { key: 'modell', label: 'Modell / Typ', type: 'string/text' },
+  { key: 'seriennummer', label: 'Seriennummer', type: 'string/text' },
+  { key: 'anschaffungsdatum', label: 'Anschaffungsdatum', type: 'date/date' },
+];
+const WERKZEUGAUSLEIHE_FIELDS = [
+  { key: 'werkzeug_ausleihe', label: 'Werkzeug', type: 'applookup/select', targetEntity: 'werkzeugkatalog', targetAppId: 'WERKZEUGKATALOG', displayField: 'werkzeugname' },
+  { key: 'mitarbeiter_ausleihe', label: 'Mitarbeiter', type: 'applookup/select', targetEntity: 'mitarbeiterverwaltung', targetAppId: 'MITARBEITERVERWALTUNG', displayField: 'vorname' },
+  { key: 'ausleihdatum', label: 'Ausleihdatum und -uhrzeit', type: 'date/datetimeminute' },
+  { key: 'geplante_rueckgabe', label: 'Geplantes Rückgabedatum', type: 'date/date' },
+  { key: 'tatsaechliche_rueckgabe', label: 'Tatsächliches Rückgabedatum', type: 'date/date' },
+  { key: 'zustand_rueckgabe', label: 'Zustand bei Rückgabe', type: 'lookup/radio', options: [{ key: 'einwandfrei', label: 'Einwandfrei' }, { key: 'leichte_spuren', label: 'Leichte Gebrauchsspuren' }, { key: 'beschaedigt', label: 'Beschädigt' }, { key: 'defekt', label: 'Defekt' }] },
+  { key: 'einsatzort', label: 'Einsatzort / Baustelle', type: 'string/text' },
+  { key: 'bemerkungen_ausleihe', label: 'Bemerkungen', type: 'string/textarea' },
+];
+const WARTUNGUNDPRUEFUNG_FIELDS = [
+  { key: 'werkzeug_wartung', label: 'Werkzeug', type: 'applookup/select', targetEntity: 'werkzeugkatalog', targetAppId: 'WERKZEUGKATALOG', displayField: 'werkzeugname' },
+  { key: 'massnahme_art', label: 'Art der Maßnahme', type: 'lookup/radio', options: [{ key: 'wartung', label: 'Wartung' }, { key: 'pruefung_dguv', label: 'Prüfung (DGUV V3)' }, { key: 'reparatur', label: 'Reparatur' }, { key: 'kalibrierung', label: 'Kalibrierung' }, { key: 'sichtpruefung', label: 'Sichtprüfung' }, { key: 'sonstiges', label: 'Sonstiges' }] },
+  { key: 'datum_massnahme', label: 'Datum der Maßnahme', type: 'date/date' },
+  { key: 'durchgefuehrt_von', label: 'Durchgeführt von', type: 'string/text' },
+  { key: 'ergebnis', label: 'Ergebnis', type: 'lookup/radio', options: [{ key: 'bestanden', label: 'Bestanden / In Ordnung' }, { key: 'bedingt_bestanden', label: 'Bedingt bestanden' }, { key: 'nicht_bestanden', label: 'Nicht bestanden' }, { key: 'reparatur_erforderlich', label: 'Reparatur erforderlich' }] },
+  { key: 'naechster_termin', label: 'Nächster Wartungs-/Prüftermin', type: 'date/date' },
+  { key: 'kosten', label: 'Kosten (€)', type: 'number' },
+  { key: 'protokoll_anhang', label: 'Prüfprotokoll / Anhang', type: 'file' },
+  { key: 'bemerkungen_wartung', label: 'Bemerkungen', type: 'string/textarea' },
+];
+
+const ENTITY_TABS = [
+  { key: 'mitarbeiterverwaltung', label: 'Mitarbeiterverwaltung', pascal: 'Mitarbeiterverwaltung' },
+  { key: 'werkzeugkatalog', label: 'Werkzeugkatalog', pascal: 'Werkzeugkatalog' },
+  { key: 'werkzeugausleihe', label: 'Werkzeugausleihe', pascal: 'Werkzeugausleihe' },
+  { key: 'wartung_und_pruefung', label: 'Wartung und Prüfung', pascal: 'WartungUndPruefung' },
+] as const;
+
+type EntityKey = typeof ENTITY_TABS[number]['key'];
+
+export default function AdminPage() {
+  const data = useDashboardData();
+  const { loading, error, fetchAll } = data;
+
+  const [activeTab, setActiveTab] = useState<EntityKey>('mitarbeiterverwaltung');
+  const [selectedIds, setSelectedIds] = useState<Record<EntityKey, Set<string>>>(() => ({
+    mitarbeiterverwaltung: new Set(),
+    werkzeugkatalog: new Set(),
+    werkzeugausleihe: new Set(),
+    wartung_und_pruefung: new Set(),
+  }));
+  const [filters, setFilters] = useState<Record<EntityKey, Record<string, string>>>(() => ({
+    mitarbeiterverwaltung: {},
+    werkzeugkatalog: {},
+    werkzeugausleihe: {},
+    wartung_und_pruefung: {},
+  }));
+  const [showFilters, setShowFilters] = useState(false);
+  const [dialogState, setDialogState] = useState<{ entity: EntityKey; record: any } | null>(null);
+  const [createEntity, setCreateEntity] = useState<EntityKey | null>(null);
+  const [deleteTargets, setDeleteTargets] = useState<{ entity: EntityKey; ids: string[] } | null>(null);
+  const [bulkEditOpen, setBulkEditOpen] = useState<EntityKey | null>(null);
+  const [viewState, setViewState] = useState<{ entity: EntityKey; record: any } | null>(null);
+  const [bulkLoading, setBulkLoading] = useState(false);
+  const [sortKey, setSortKey] = useState('');
+  const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc');
+  const [search, setSearch] = useState('');
+
+  const getRecords = useCallback((entity: EntityKey) => {
+    switch (entity) {
+      case 'mitarbeiterverwaltung': return (data as any).mitarbeiterverwaltung as Mitarbeiterverwaltung[] ?? [];
+      case 'werkzeugkatalog': return (data as any).werkzeugkatalog as Werkzeugkatalog[] ?? [];
+      case 'werkzeugausleihe': return (data as any).werkzeugausleihe as Werkzeugausleihe[] ?? [];
+      case 'wartung_und_pruefung': return (data as any).wartungUndPruefung as WartungUndPruefung[] ?? [];
+      default: return [];
+    }
+  }, [data]);
+
+  const getLookupLists = useCallback((entity: EntityKey) => {
+    const lists: Record<string, any[]> = {};
+    switch (entity) {
+      case 'werkzeugausleihe':
+        lists.werkzeugkatalogList = (data as any).werkzeugkatalog ?? [];
+        lists.mitarbeiterverwaltungList = (data as any).mitarbeiterverwaltung ?? [];
+        break;
+      case 'wartung_und_pruefung':
+        lists.werkzeugkatalogList = (data as any).werkzeugkatalog ?? [];
+        break;
+    }
+    return lists;
+  }, [data]);
+
+  const getApplookupDisplay = useCallback((entity: EntityKey, fieldKey: string, url?: unknown) => {
+    if (!url) return '—';
+    const id = extractRecordId(url);
+    if (!id) return '—';
+    const lists = getLookupLists(entity);
+    void fieldKey; // ensure used for noUnusedParameters
+    if (entity === 'werkzeugausleihe' && fieldKey === 'werkzeug_ausleihe') {
+      const match = (lists.werkzeugkatalogList ?? []).find((r: any) => r.record_id === id);
+      return match?.fields.werkzeugname ?? '—';
+    }
+    if (entity === 'werkzeugausleihe' && fieldKey === 'mitarbeiter_ausleihe') {
+      const match = (lists.mitarbeiterverwaltungList ?? []).find((r: any) => r.record_id === id);
+      return match?.fields.vorname ?? '—';
+    }
+    if (entity === 'wartung_und_pruefung' && fieldKey === 'werkzeug_wartung') {
+      const match = (lists.werkzeugkatalogList ?? []).find((r: any) => r.record_id === id);
+      return match?.fields.werkzeugname ?? '—';
+    }
+    return String(url);
+  }, [getLookupLists]);
+
+  const getFieldMeta = useCallback((entity: EntityKey) => {
+    switch (entity) {
+      case 'mitarbeiterverwaltung': return MITARBEITERVERWALTUNG_FIELDS;
+      case 'werkzeugkatalog': return WERKZEUGKATALOG_FIELDS;
+      case 'werkzeugausleihe': return WERKZEUGAUSLEIHE_FIELDS;
+      case 'wartung_und_pruefung': return WARTUNGUNDPRUEFUNG_FIELDS;
+      default: return [];
+    }
+  }, []);
+
+  const getFilteredRecords = useCallback((entity: EntityKey) => {
+    const records = getRecords(entity);
+    const s = search.toLowerCase();
+    const searched = !s ? records : records.filter((r: any) => {
+      return Object.values(r.fields).some((v: any) => {
+        if (v == null) return false;
+        if (Array.isArray(v)) return v.some((item: any) => typeof item === 'object' && item !== null && 'label' in item ? String((item as any).label).toLowerCase().includes(s) : String(item).toLowerCase().includes(s));
+        if (typeof v === 'object' && 'label' in (v as any)) return String((v as any).label).toLowerCase().includes(s);
+        return String(v).toLowerCase().includes(s);
+      });
+    });
+    const entityFilters = filters[entity] ?? {};
+    const fieldMeta = getFieldMeta(entity);
+    return searched.filter((r: any) => {
+      return fieldMeta.every((fm: any) => {
+        const fv = entityFilters[fm.key];
+        if (!fv || fv === '') return true;
+        const val = r.fields?.[fm.key];
+        if (fm.type === 'bool') {
+          if (fv === 'true') return val === true;
+          if (fv === 'false') return val !== true;
+          return true;
+        }
+        if (fm.type === 'lookup/select' || fm.type === 'lookup/radio') {
+          const label = val && typeof val === 'object' && 'label' in val ? val.label : '';
+          return String(label).toLowerCase().includes(fv.toLowerCase());
+        }
+        if (fm.type.includes('multiplelookup')) {
+          if (!Array.isArray(val)) return false;
+          return val.some((item: any) => String(item?.label ?? '').toLowerCase().includes(fv.toLowerCase()));
+        }
+        if (fm.type.includes('applookup')) {
+          const display = getApplookupDisplay(entity, fm.key, val);
+          return String(display).toLowerCase().includes(fv.toLowerCase());
+        }
+        return String(val ?? '').toLowerCase().includes(fv.toLowerCase());
+      });
+    });
+  }, [getRecords, filters, getFieldMeta, getApplookupDisplay, search]);
+
+  function toggleSort(key: string) {
+    if (sortKey === key) {
+      if (sortDir === 'asc') setSortDir('desc');
+      else { setSortKey(''); setSortDir('asc'); }
+    } else { setSortKey(key); setSortDir('asc'); }
+  }
+
+  function sortRecords<T extends { fields: Record<string, any> }>(recs: T[]): T[] {
+    if (!sortKey) return recs;
+    return [...recs].sort((a, b) => {
+      let va: any = a.fields[sortKey], vb: any = b.fields[sortKey];
+      if (va == null && vb == null) return 0;
+      if (va == null) return 1;
+      if (vb == null) return -1;
+      if (typeof va === 'object' && 'label' in va) va = va.label;
+      if (typeof vb === 'object' && 'label' in vb) vb = vb.label;
+      if (typeof va === 'number' && typeof vb === 'number') return sortDir === 'asc' ? va - vb : vb - va;
+      return sortDir === 'asc' ? String(va).localeCompare(String(vb)) : String(vb).localeCompare(String(va));
+    });
+  }
+
+  const toggleSelect = useCallback((entity: EntityKey, id: string) => {
+    setSelectedIds(prev => {
+      const next = { ...prev, [entity]: new Set(prev[entity]) };
+      if (next[entity].has(id)) next[entity].delete(id);
+      else next[entity].add(id);
+      return next;
+    });
+  }, []);
+
+  const toggleSelectAll = useCallback((entity: EntityKey) => {
+    const filtered = getFilteredRecords(entity);
+    setSelectedIds(prev => {
+      const allSelected = filtered.every((r: any) => prev[entity].has(r.record_id));
+      const next = { ...prev, [entity]: new Set(prev[entity]) };
+      if (allSelected) {
+        filtered.forEach((r: any) => next[entity].delete(r.record_id));
+      } else {
+        filtered.forEach((r: any) => next[entity].add(r.record_id));
+      }
+      return next;
+    });
+  }, [getFilteredRecords]);
+
+  const clearSelection = useCallback((entity: EntityKey) => {
+    setSelectedIds(prev => ({ ...prev, [entity]: new Set() }));
+  }, []);
+
+  const getServiceMethods = useCallback((entity: EntityKey) => {
+    switch (entity) {
+      case 'mitarbeiterverwaltung': return {
+        create: (fields: any) => LivingAppsService.createMitarbeiterverwaltungEntry(fields),
+        update: (id: string, fields: any) => LivingAppsService.updateMitarbeiterverwaltungEntry(id, fields),
+        remove: (id: string) => LivingAppsService.deleteMitarbeiterverwaltungEntry(id),
+      };
+      case 'werkzeugkatalog': return {
+        create: (fields: any) => LivingAppsService.createWerkzeugkatalogEntry(fields),
+        update: (id: string, fields: any) => LivingAppsService.updateWerkzeugkatalogEntry(id, fields),
+        remove: (id: string) => LivingAppsService.deleteWerkzeugkatalogEntry(id),
+      };
+      case 'werkzeugausleihe': return {
+        create: (fields: any) => LivingAppsService.createWerkzeugausleiheEntry(fields),
+        update: (id: string, fields: any) => LivingAppsService.updateWerkzeugausleiheEntry(id, fields),
+        remove: (id: string) => LivingAppsService.deleteWerkzeugausleiheEntry(id),
+      };
+      case 'wartung_und_pruefung': return {
+        create: (fields: any) => LivingAppsService.createWartungUndPruefungEntry(fields),
+        update: (id: string, fields: any) => LivingAppsService.updateWartungUndPruefungEntry(id, fields),
+        remove: (id: string) => LivingAppsService.deleteWartungUndPruefungEntry(id),
+      };
+      default: return null;
+    }
+  }, []);
+
+  async function handleCreate(entity: EntityKey, fields: any) {
+    const svc = getServiceMethods(entity);
+    if (!svc) return;
+    await svc.create(fields);
+    fetchAll();
+    setCreateEntity(null);
+  }
+
+  async function handleUpdate(fields: any) {
+    if (!dialogState) return;
+    const svc = getServiceMethods(dialogState.entity);
+    if (!svc) return;
+    await svc.update(dialogState.record.record_id, fields);
+    fetchAll();
+    setDialogState(null);
+  }
+
+  async function handleBulkDelete() {
+    if (!deleteTargets) return;
+    const svc = getServiceMethods(deleteTargets.entity);
+    if (!svc) return;
+    setBulkLoading(true);
+    try {
+      for (const id of deleteTargets.ids) {
+        await svc.remove(id);
+      }
+      clearSelection(deleteTargets.entity);
+      fetchAll();
+    } finally {
+      setBulkLoading(false);
+      setDeleteTargets(null);
+    }
+  }
+
+  async function handleBulkClone() {
+    const svc = getServiceMethods(activeTab);
+    if (!svc) return;
+    setBulkLoading(true);
+    try {
+      const records = getRecords(activeTab);
+      const ids = Array.from(selectedIds[activeTab]);
+      for (const id of ids) {
+        const rec = records.find((r: any) => r.record_id === id);
+        if (!rec) continue;
+        const clean = cleanFieldsForApi(rec.fields, activeTab);
+        await svc.create(clean as any);
+      }
+      clearSelection(activeTab);
+      fetchAll();
+    } finally {
+      setBulkLoading(false);
+    }
+  }
+
+  async function handleBulkEdit(fieldKey: string, value: any) {
+    if (!bulkEditOpen) return;
+    const svc = getServiceMethods(bulkEditOpen);
+    if (!svc) return;
+    setBulkLoading(true);
+    try {
+      const ids = Array.from(selectedIds[bulkEditOpen]);
+      for (const id of ids) {
+        await svc.update(id, { [fieldKey]: value });
+      }
+      clearSelection(bulkEditOpen);
+      fetchAll();
+    } finally {
+      setBulkLoading(false);
+      setBulkEditOpen(null);
+    }
+  }
+
+  function updateFilter(entity: EntityKey, fieldKey: string, value: string) {
+    setFilters(prev => ({
+      ...prev,
+      [entity]: { ...prev[entity], [fieldKey]: value },
+    }));
+  }
+
+  function clearEntityFilters(entity: EntityKey) {
+    setFilters(prev => ({ ...prev, [entity]: {} }));
+  }
+
+  const activeFilterCount = useMemo(() => {
+    const f = filters[activeTab] ?? {};
+    return Object.values(f).filter(v => v && v !== '').length;
+  }, [filters, activeTab]);
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center py-32">
+        <div className="animate-spin h-8 w-8 border-2 border-primary border-t-transparent rounded-full" />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="flex flex-col items-center justify-center py-32 gap-4">
+        <p className="text-destructive">{error.message}</p>
+        <Button onClick={fetchAll}>Erneut versuchen</Button>
+      </div>
+    );
+  }
+
+  const filtered = getFilteredRecords(activeTab);
+  const sel = selectedIds[activeTab];
+  const allFiltered = filtered.every((r: any) => sel.has(r.record_id)) && filtered.length > 0;
+  const fieldMeta = getFieldMeta(activeTab);
+
+  return (
+    <PageShell
+      title="Verwaltung"
+      subtitle="Alle Daten verwalten"
+      action={
+        <Button onClick={() => setCreateEntity(activeTab)} className="shrink-0">
+          <Plus className="h-4 w-4 mr-2" /> Hinzufügen
+        </Button>
+      }
+    >
+      <div className="flex gap-2 flex-wrap">
+        {ENTITY_TABS.map(tab => {
+          const count = getRecords(tab.key).length;
+          return (
+            <button
+              key={tab.key}
+              onClick={() => { setActiveTab(tab.key); setSearch(''); setSortKey(''); setSortDir('asc'); fetchAll(); }}
+              className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 ${
+                activeTab === tab.key
+                  ? 'bg-primary text-primary-foreground'
+                  : 'bg-muted text-muted-foreground hover:bg-muted/80'
+              }`}
+            >
+              {tab.label}
+              <Badge variant="secondary" className="ml-1 text-xs">{count}</Badge>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="flex items-center justify-between gap-4 flex-wrap">
+        <div className="flex items-center gap-2">
+          <div className="relative w-full max-w-sm">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
+              placeholder="Suchen..."
+              value={search}
+              onChange={e => setSearch(e.target.value)}
+              className="pl-9 h-9"
+            />
+          </div>
+          <Button variant="outline" size="sm" onClick={() => setShowFilters(f => !f)} className="gap-2">
+            <Filter className="h-4 w-4" />
+            Filtern
+            {activeFilterCount > 0 && (
+              <Badge variant="secondary" className="ml-1">{activeFilterCount}</Badge>
+            )}
+          </Button>
+          {activeFilterCount > 0 && (
+            <Button variant="ghost" size="sm" onClick={() => clearEntityFilters(activeTab)}>
+              Filter zurücksetzen
+            </Button>
+          )}
+        </div>
+        {sel.size > 0 && (
+          <div className="flex items-center gap-2 flex-wrap bg-muted/60 rounded-lg px-3 py-1.5">
+            <span className="text-sm font-medium">{sel.size} ausgewählt</span>
+            <Button variant="outline" size="sm" onClick={() => setBulkEditOpen(activeTab)}>
+              <Pencil className="h-3.5 w-3.5 sm:mr-1" /> <span className="hidden sm:inline">Feld bearbeiten</span>
+            </Button>
+            <Button variant="outline" size="sm" onClick={() => handleBulkClone()}>
+              <Copy className="h-3.5 w-3.5 sm:mr-1" /> <span className="hidden sm:inline">Kopieren</span>
+            </Button>
+            <Button variant="destructive" size="sm" onClick={() => setDeleteTargets({ entity: activeTab, ids: Array.from(sel) })}>
+              <Trash2 className="h-3.5 w-3.5 sm:mr-1" /> <span className="hidden sm:inline">Ausgewählte löschen</span>
+            </Button>
+            <Button variant="ghost" size="sm" onClick={() => clearSelection(activeTab)}>
+              <X className="h-3.5 w-3.5 sm:mr-1" /> <span className="hidden sm:inline">Auswahl aufheben</span>
+            </Button>
+          </div>
+        )}
+      </div>
+
+      {showFilters && (
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 p-4 rounded-lg border bg-muted/30">
+          {fieldMeta.map((fm: any) => (
+            <div key={fm.key} className="space-y-1">
+              <label className="text-xs font-medium text-muted-foreground">{fm.label}</label>
+              {fm.type === 'bool' ? (
+                <Select value={filters[activeTab]?.[fm.key] ?? ''} onValueChange={v => updateFilter(activeTab, fm.key, v === 'all' ? '' : v)}>
+                  <SelectTrigger className="h-8 text-xs"><SelectValue placeholder="Alle" /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">Alle</SelectItem>
+                    <SelectItem value="true">Ja</SelectItem>
+                    <SelectItem value="false">Nein</SelectItem>
+                  </SelectContent>
+                </Select>
+              ) : fm.type === 'lookup/select' || fm.type === 'lookup/radio' ? (
+                <Select value={filters[activeTab]?.[fm.key] ?? ''} onValueChange={v => updateFilter(activeTab, fm.key, v === 'all' ? '' : v)}>
+                  <SelectTrigger className="h-8 text-xs"><SelectValue placeholder="Alle" /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">Alle</SelectItem>
+                    {fm.options?.map((o: any) => (
+                      <SelectItem key={o.key} value={o.label}>{o.label}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              ) : (
+                <Input
+                  className="h-8 text-xs"
+                  placeholder="Filtern..."
+                  value={filters[activeTab]?.[fm.key] ?? ''}
+                  onChange={e => updateFilter(activeTab, fm.key, e.target.value)}
+                />
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div className="rounded-[27px] bg-card shadow-lg overflow-x-auto">
+        <Table className="[&_tbody_td]:px-6 [&_tbody_td]:py-2 [&_tbody_td]:text-base [&_tbody_td]:font-medium [&_tbody_tr:first-child_td]:pt-6 [&_tbody_tr:last-child_td]:pb-10">
+          <TableHeader className="bg-secondary">
+            <TableRow className="border-b border-input">
+              <TableHead className="w-10 px-6">
+                <Checkbox
+                  checked={allFiltered}
+                  onCheckedChange={() => toggleSelectAll(activeTab)}
+                />
+              </TableHead>
+              {fieldMeta.map((fm: any) => (
+                <TableHead key={fm.key} className="uppercase text-xs font-semibold text-secondary-foreground tracking-wider px-6 cursor-pointer select-none hover:text-foreground transition-colors" onClick={() => toggleSort(fm.key)}>
+                  <span className="inline-flex items-center gap-1">
+                    {fm.label}
+                    {sortKey === fm.key ? (sortDir === 'asc' ? <ArrowUp size={14} /> : <ArrowDown size={14} />) : <ArrowUpDown size={14} className="opacity-30" />}
+                  </span>
+                </TableHead>
+              ))}
+              <TableHead className="w-24 uppercase text-xs font-semibold text-secondary-foreground tracking-wider px-6">Aktionen</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {sortRecords(filtered).map((record: any) => (
+              <TableRow key={record.record_id} className={`transition-colors cursor-pointer ${sel.has(record.record_id) ? "bg-primary/5" : "hover:bg-muted/50"}`} onClick={(e) => { if ((e.target as HTMLElement).closest('button, [role="checkbox"]')) return; setViewState({ entity: activeTab, record }); }}>
+                <TableCell>
+                  <Checkbox
+                    checked={sel.has(record.record_id)}
+                    onCheckedChange={() => toggleSelect(activeTab, record.record_id)}
+                  />
+                </TableCell>
+                {fieldMeta.map((fm: any) => {
+                  const val = record.fields?.[fm.key];
+                  if (fm.type === 'bool') {
+                    return (
+                      <TableCell key={fm.key}>
+                        <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium ${
+                          val ? 'bg-primary/10 text-primary' : 'bg-muted text-muted-foreground'
+                        }`}>
+                          {val ? 'Ja' : 'Nein'}
+                        </span>
+                      </TableCell>
+                    );
+                  }
+                  if (fm.type === 'lookup/select' || fm.type === 'lookup/radio') {
+                    return <TableCell key={fm.key}><span className="inline-flex items-center bg-secondary border border-[#bfdbfe] text-[#2563eb] rounded-[10px] px-2 py-1 text-sm font-medium">{val?.label ?? '—'}</span></TableCell>;
+                  }
+                  if (fm.type.includes('multiplelookup')) {
+                    return <TableCell key={fm.key}>{Array.isArray(val) ? val.map((v: any) => v?.label ?? v).join(', ') : '—'}</TableCell>;
+                  }
+                  if (fm.type.includes('applookup')) {
+                    return <TableCell key={fm.key}><span className="inline-flex items-center bg-secondary border border-[#bfdbfe] text-[#2563eb] rounded-[10px] px-2 py-1 text-sm font-medium">{getApplookupDisplay(activeTab, fm.key, val)}</span></TableCell>;
+                  }
+                  if (fm.type.includes('date')) {
+                    return <TableCell key={fm.key} className="text-muted-foreground">{fmtDate(val)}</TableCell>;
+                  }
+                  if (fm.type.startsWith('file')) {
+                    return (
+                      <TableCell key={fm.key}>
+                        {val ? (
+                          <div className="relative h-8 w-8 rounded bg-muted overflow-hidden">
+                            <img src={val} alt="" className="h-full w-full object-cover" onError={e => { (e.target as HTMLImageElement).style.display = "none"; }} />
+                          </div>
+                        ) : '—'}
+                      </TableCell>
+                    );
+                  }
+                  if (fm.type === 'string/textarea') {
+                    return <TableCell key={fm.key} className="max-w-xs"><span className="truncate block">{val ?? '—'}</span></TableCell>;
+                  }
+                  if (fm.type === 'geo') {
+                    return (
+                      <TableCell key={fm.key} className="max-w-[200px]">
+                        <span className="truncate block" title={val ? `${val.lat}, ${val.long}` : undefined}>
+                          {val?.info ?? (val ? `${val.lat?.toFixed(4)}, ${val.long?.toFixed(4)}` : '—')}
+                        </span>
+                      </TableCell>
+                    );
+                  }
+                  return <TableCell key={fm.key}>{val ?? '—'}</TableCell>;
+                })}
+                <TableCell>
+                  <div className="flex gap-1">
+                    <Button variant="ghost" size="icon" onClick={() => setDialogState({ entity: activeTab, record })}>
+                      <Pencil className="h-4 w-4" />
+                    </Button>
+                    <Button variant="ghost" size="icon" onClick={() => setDeleteTargets({ entity: activeTab, ids: [record.record_id] })}>
+                      <Trash2 className="h-4 w-4 text-destructive" />
+                    </Button>
+                  </div>
+                </TableCell>
+              </TableRow>
+            ))}
+            {filtered.length === 0 && (
+              <TableRow>
+                <TableCell colSpan={fieldMeta.length + 2} className="text-center py-16 text-muted-foreground">
+                  Keine Ergebnisse gefunden.
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+        </Table>
+      </div>
+
+      {(createEntity === 'mitarbeiterverwaltung' || dialogState?.entity === 'mitarbeiterverwaltung') && (
+        <MitarbeiterverwaltungDialog
+          open={createEntity === 'mitarbeiterverwaltung' || dialogState?.entity === 'mitarbeiterverwaltung'}
+          onClose={() => { setCreateEntity(null); setDialogState(null); }}
+          onSubmit={dialogState?.entity === 'mitarbeiterverwaltung' ? handleUpdate : (fields: any) => handleCreate('mitarbeiterverwaltung', fields)}
+          defaultValues={dialogState?.entity === 'mitarbeiterverwaltung' ? dialogState.record?.fields : undefined}
+          enablePhotoScan={AI_PHOTO_SCAN['Mitarbeiterverwaltung']}
+          enablePhotoLocation={AI_PHOTO_LOCATION['Mitarbeiterverwaltung']}
+        />
+      )}
+      {(createEntity === 'werkzeugkatalog' || dialogState?.entity === 'werkzeugkatalog') && (
+        <WerkzeugkatalogDialog
+          open={createEntity === 'werkzeugkatalog' || dialogState?.entity === 'werkzeugkatalog'}
+          onClose={() => { setCreateEntity(null); setDialogState(null); }}
+          onSubmit={dialogState?.entity === 'werkzeugkatalog' ? handleUpdate : (fields: any) => handleCreate('werkzeugkatalog', fields)}
+          defaultValues={dialogState?.entity === 'werkzeugkatalog' ? dialogState.record?.fields : undefined}
+          enablePhotoScan={AI_PHOTO_SCAN['Werkzeugkatalog']}
+          enablePhotoLocation={AI_PHOTO_LOCATION['Werkzeugkatalog']}
+        />
+      )}
+      {(createEntity === 'werkzeugausleihe' || dialogState?.entity === 'werkzeugausleihe') && (
+        <WerkzeugausleiheDialog
+          open={createEntity === 'werkzeugausleihe' || dialogState?.entity === 'werkzeugausleihe'}
+          onClose={() => { setCreateEntity(null); setDialogState(null); }}
+          onSubmit={dialogState?.entity === 'werkzeugausleihe' ? handleUpdate : (fields: any) => handleCreate('werkzeugausleihe', fields)}
+          defaultValues={dialogState?.entity === 'werkzeugausleihe' ? dialogState.record?.fields : undefined}
+          werkzeugkatalogList={(data as any).werkzeugkatalog ?? []}
+          mitarbeiterverwaltungList={(data as any).mitarbeiterverwaltung ?? []}
+          enablePhotoScan={AI_PHOTO_SCAN['Werkzeugausleihe']}
+          enablePhotoLocation={AI_PHOTO_LOCATION['Werkzeugausleihe']}
+        />
+      )}
+      {(createEntity === 'wartung_und_pruefung' || dialogState?.entity === 'wartung_und_pruefung') && (
+        <WartungUndPruefungDialog
+          open={createEntity === 'wartung_und_pruefung' || dialogState?.entity === 'wartung_und_pruefung'}
+          onClose={() => { setCreateEntity(null); setDialogState(null); }}
+          onSubmit={dialogState?.entity === 'wartung_und_pruefung' ? handleUpdate : (fields: any) => handleCreate('wartung_und_pruefung', fields)}
+          defaultValues={dialogState?.entity === 'wartung_und_pruefung' ? dialogState.record?.fields : undefined}
+          werkzeugkatalogList={(data as any).werkzeugkatalog ?? []}
+          enablePhotoScan={AI_PHOTO_SCAN['WartungUndPruefung']}
+          enablePhotoLocation={AI_PHOTO_LOCATION['WartungUndPruefung']}
+        />
+      )}
+      {viewState?.entity === 'mitarbeiterverwaltung' && (
+        <MitarbeiterverwaltungViewDialog
+          open={viewState?.entity === 'mitarbeiterverwaltung'}
+          onClose={() => setViewState(null)}
+          record={viewState?.record}
+          onEdit={(r: any) => { setViewState(null); setDialogState({ entity: 'mitarbeiterverwaltung', record: r }); }}
+        />
+      )}
+      {viewState?.entity === 'werkzeugkatalog' && (
+        <WerkzeugkatalogViewDialog
+          open={viewState?.entity === 'werkzeugkatalog'}
+          onClose={() => setViewState(null)}
+          record={viewState?.record}
+          onEdit={(r: any) => { setViewState(null); setDialogState({ entity: 'werkzeugkatalog', record: r }); }}
+        />
+      )}
+      {viewState?.entity === 'werkzeugausleihe' && (
+        <WerkzeugausleiheViewDialog
+          open={viewState?.entity === 'werkzeugausleihe'}
+          onClose={() => setViewState(null)}
+          record={viewState?.record}
+          onEdit={(r: any) => { setViewState(null); setDialogState({ entity: 'werkzeugausleihe', record: r }); }}
+          werkzeugkatalogList={(data as any).werkzeugkatalog ?? []}
+          mitarbeiterverwaltungList={(data as any).mitarbeiterverwaltung ?? []}
+        />
+      )}
+      {viewState?.entity === 'wartung_und_pruefung' && (
+        <WartungUndPruefungViewDialog
+          open={viewState?.entity === 'wartung_und_pruefung'}
+          onClose={() => setViewState(null)}
+          record={viewState?.record}
+          onEdit={(r: any) => { setViewState(null); setDialogState({ entity: 'wartung_und_pruefung', record: r }); }}
+          werkzeugkatalogList={(data as any).werkzeugkatalog ?? []}
+        />
+      )}
+
+      <BulkEditDialog
+        open={!!bulkEditOpen}
+        onClose={() => setBulkEditOpen(null)}
+        onApply={handleBulkEdit}
+        fields={bulkEditOpen ? getFieldMeta(bulkEditOpen) : []}
+        selectedCount={bulkEditOpen ? selectedIds[bulkEditOpen].size : 0}
+        loading={bulkLoading}
+        lookupLists={bulkEditOpen ? getLookupLists(bulkEditOpen) : {}}
+      />
+
+      <ConfirmDialog
+        open={!!deleteTargets}
+        onClose={() => setDeleteTargets(null)}
+        onConfirm={handleBulkDelete}
+        title="Ausgewählte löschen"
+        description={`Sollen ${deleteTargets?.ids.length ?? 0} Einträge wirklich gelöscht werden? Diese Aktion kann nicht rückgängig gemacht werden.`}
+      />
+    </PageShell>
+  );
+}
+```
